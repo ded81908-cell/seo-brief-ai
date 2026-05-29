@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "findskill": {
+      "command": "npx",
+      "args": ["-y", "findskills", "mcp"],
+      "env": {}
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(npx *)",
+      "Read(**)",
+      "Edit(**)",
+      "Write(**)"
+    ]
+  }
+}
