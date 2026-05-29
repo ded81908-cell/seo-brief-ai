@@ -2,7 +2,8 @@ import { Router } from "express";
 import type { Request, Response } from "express";
 import { z } from "zod";
 import { generateBrief } from "../orchestrator.js";
-import { getBriefById, listBriefs } from "../db.js";
+import { getBriefById, listBriefs, listBriefsBySource } from "../db.js";
+import type { BriefSource } from "../db.js";
 
 export const briefRouter = Router();
 
@@ -19,7 +20,7 @@ briefRouter.post("/", async (req: Request, res: Response) => {
   }
 
   try {
-    const brief = await generateBrief(parsed.data);
+    const brief = await generateBrief(parsed.data, "manual");
     res.status(201).json(brief);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error";
@@ -36,6 +37,11 @@ briefRouter.get("/:id", (req: Request, res: Response) => {
   res.json(brief);
 });
 
-briefRouter.get("/", (_req: Request, res: Response) => {
-  res.json(listBriefs());
+briefRouter.get("/", (req: Request, res: Response) => {
+  const source = req.query.source as string | undefined;
+  if (source === "manual" || source === "auto") {
+    res.json(listBriefsBySource(source as BriefSource));
+  } else {
+    res.json(listBriefs());
+  }
 });

@@ -4,6 +4,7 @@ import { runResearchAgent } from "./agents/ResearchAgent.js";
 import { runStrategistAgent } from "./agents/StrategistAgent.js";
 import { runDeliveryAgent } from "./agents/DeliveryAgent.js";
 import { insertBrief } from "./db.js";
+import type { BriefSource } from "./db.js";
 import type { BriefRequest, BriefResult } from "./types.js";
 
 const AGENT_TIMEOUT_MS = 45_000;
@@ -23,7 +24,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
   ]).finally(() => clearTimeout(timer)) as Promise<T>;
 }
 
-export async function generateBrief(request: BriefRequest): Promise<BriefResult> {
+export async function generateBrief(request: BriefRequest, source: BriefSource = "manual"): Promise<BriefResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), AGENT_TIMEOUT_MS * 3);
 
@@ -58,7 +59,7 @@ export async function generateBrief(request: BriefRequest): Promise<BriefResult>
       estimatedReadTimeMinutes: delivery.estimatedReadTimeMinutes,
     };
 
-    insertBrief(brief);
+    insertBrief(brief, source);
     return brief;
   } finally {
     clearTimeout(timer);
