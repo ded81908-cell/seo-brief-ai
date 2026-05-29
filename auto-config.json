@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "schedule": "0 6 * * *",
+  "keywordsPerRun": 5,
+  "niches": [
+    { "industry": "B2B SaaS", "theme": "content marketing and SEO tools" }
+  ],
+  "avoidDuplicates": true
+}
