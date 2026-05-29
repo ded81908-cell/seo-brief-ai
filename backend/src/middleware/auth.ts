@@ -3,10 +3,10 @@ import { timingSafeEqual } from "crypto";
 
 export function requireApiKey(req: Request, res: Response, next: NextFunction): void {
   const provided = req.headers["x-api-key"];
-  const expected = process.env.API_KEY;
+  const expected = process.env.secretAPI_KEY;
 
   if (!expected) {
-    res.status(500).json({ error: "API_KEY not configured on server" });
+    res.status(500).json({ error: "secretAPI_KEY not configured on server" });
     return;
   }
 

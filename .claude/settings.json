@@ -11,6 +11,9 @@
       "Bash(npm run *)",
       "Bash(npm install *)",
       "Bash(npx *)",
+      "Bash(git push *)",
+      "Bash(git remote *)",
+      "Bash(git config *)",
       "Read(**)",
       "Edit(**)",
       "Write(**)"

@@ -8,7 +8,7 @@ interface PageProps {
 
 async function fetchBrief(id: string): Promise<BriefResult | null> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
-  const apiKey = process.env.NEXT_PUBLIC_API_KEY ?? "";
+  const apiKey = process.env.NEXT_PUBLIC_secretAPI_KEY ?? "";
 
   const res = await fetch(`${apiUrl}/api/brief/${id}`, {
     headers: { "X-API-Key": apiKey },

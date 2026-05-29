@@ -1,7 +1,7 @@
 import { BriefForm } from "@/components/BriefForm";
 
 export default function HomePage() {
-  const apiKey = process.env.NEXT_PUBLIC_API_KEY ?? "";
+  const apiKey = process.env.NEXT_PUBLIC_secretAPI_KEY ?? "";
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
   return (
